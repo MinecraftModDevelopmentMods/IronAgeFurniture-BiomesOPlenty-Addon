@@ -2,14 +2,14 @@
 
 Iron Age Furniture included Biomes O' Plenty furniture directly in some older Minecraft versions. From Minecraft 26.3 onward, that furniture is supplied by this add-on instead.
 
-The add-on can restore recognised furniture when an older world reaches Minecraft 26.3. This includes padded benches and padded back benches from the 1.10 and 1.12 versions of Iron Age Furniture.
+The Forge 26.4 add-on retains the same furniture identities and upgrade mappings, including padded benches and padded back benches from the 1.10 and 1.12 versions of Iron Age Furniture. Check a copy of your own world before accepting an upgrade.
 
 ## Before you start
 
 1. Make a complete backup of the original world.
 2. Work on a copy until you have checked the result in game.
-3. Follow Minecraft's normal world-upgrade path. A world from 1.10 or 1.12 may need to be opened in one or more intermediate Minecraft versions before 26.3 can read it.
-4. Install the Forge or NeoForge editions of Iron Age Furniture, Biomes O' Plenty and this add-on, keeping all three on the same loader, before opening the world in 26.3.
+3. Follow Minecraft's normal world-upgrade path. A world from 1.10 or 1.12 may need to be opened in one or more intermediate Minecraft versions before 26.4 can read it.
+4. Install the matching Forge 26.4 editions of Iron Age Furniture, Biomes O' Plenty and this add-on before opening the copied world.
 5. Visit the areas containing old furniture so Minecraft loads and updates those chunks, then save and reopen the world once.
 
 The add-on reports a short migration summary in the game log. Loading the world again is safe; furniture that has already been updated is left alone.

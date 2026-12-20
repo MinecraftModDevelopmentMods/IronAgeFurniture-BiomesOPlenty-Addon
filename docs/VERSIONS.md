@@ -1,11 +1,12 @@
 # Supported versions
 
-The current Forge version is `0.4.2.2603001`: Minecraft 26.3, Forge `[66.0.2,67)`, Java 25, Iron Age Furniture `0.4.1.2603001` or a later `0.4.x` patch, and BOP `[26.3.0.0.7,26.4)`. GlitchCore `26.3.0.0.5` and TerraBlender `26.3.0.0.9` are the minimum library versions. Use Forge builds of every dependency.
+The current Forge version is `0.4.0.2604001`: Minecraft 26.4, Forge `[67.0.8,68)`, Java 25, Iron Age Furniture `[0.4.0.2604001,0.5)`, BOP `[26.3.0.0.31,26.4)`, GlitchCore `[26.3.0.0.6,26.4)` and TerraBlender `[26.3.0.0.10,26.4)`. Use the published Forge 26.4 files of every dependency.
 
 Choose the add-on release that matches both your Minecraft version and mod loader. Forge and NeoForge use separate files but preserve the same furniture identities in saved worlds.
 
 | Add-on version | Minecraft | Mod loader | Iron Age Furniture | Biomes O' Plenty |
 |---|---|---|---|---|
+| `0.4.0.2604001` | `26.4` | Forge `[67.0.8,68)` | `0.4.0.2604001` and later `0.4.x` patches | `26.3.0.0.31` and newer Forge 26.4 files |
 | `0.4.2.2603001` | `26.3` | Forge `[66.0.2,67)` | `0.4.1.2603001` and later `0.4.x` patches | Stable `26.3.0.0.7` and newer, below `26.4` |
 | `0.4.1.2603001` | `26.3` | Forge `[66.0.2,67)` | Exactly `0.4.1.2603001` | Stable `26.3.0.0.7` and newer, below `26.4` |
 | `0.4.0.2603001` | `26.3` | Forge `[66.0.2,67)` | Exactly `0.4.0.2603001` | Stable `26.3.0.0.7` and newer, below `26.4` |

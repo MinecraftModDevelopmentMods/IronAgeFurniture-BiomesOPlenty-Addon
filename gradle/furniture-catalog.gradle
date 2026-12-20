@@ -22,7 +22,7 @@ def readFurnitureCatalog = {
     if (parsed.schema != 1) {
         throw new GradleException("Unsupported furniture catalog schema: ${parsed.schema}")
     }
-    if (parsed.dataSchema == 'forge66') parsed.dataSchema = 'forge61'
+    if (parsed.dataSchema == 'forge67') parsed.dataSchema = 'forge61'
     parsed
 }
 def renderFurnitureText = { String template, Map<String, ?> values ->
@@ -64,8 +64,8 @@ def targetFurnitureJavaSource = { String source, def catalog ->
             .replace('DeferredHolder<Block, Block>', 'RegistryObject<Block>')
             .replace('DeferredRegister.create(BuiltInRegistries.BLOCK,', 'DeferredRegister.create(net.minecraft.core.registries.Registries.BLOCK,')
             .replace('DeferredRegister.create(BuiltInRegistries.ITEM,', 'DeferredRegister.create(net.minecraft.core.registries.Registries.ITEM,')
-            .replaceAll(/new Chair(?:Nether)?\(1, 10, SoundType.WOOD, ("chair_wood_ironage_shield_[^"]+")\)/,
-            'new zone.moddev.mc.ironagefurniture.api.blocks.furniture.ShieldChair(1, 10, SoundType.WOOD, $1)')
+            .replaceAll(/new Chair(?:Nether)?\(1, 10, BlockSoundSets.WOOD, ("chair_wood_ironage_shield_[^"]+")\)/,
+            'new zone.moddev.mc.ironagefurniture.api.blocks.furniture.ShieldChair(1, 10, BlockSoundSets.WOOD, $1)')
 }
 def renderTargetFurnitureData = { String relative, String rendered, def catalog ->
     if (!(catalog.dataSchema in ['forge50', 'forge52', 'forge61', 'neoforge']) || !relative.endsWith('.json')) {

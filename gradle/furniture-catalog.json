@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "minecraft": "26.3",
+  "minecraft": "26.4",
   "loader": "forge",
   "dataLayout": "singular",
-  "dataSchema": "forge66",
+  "dataSchema": "forge67",
   "itemDefinitions": true,
   "vanilla": [],
   "integrations": [

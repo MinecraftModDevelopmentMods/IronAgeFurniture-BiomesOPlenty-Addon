@@ -23,40 +23,7 @@ ext.sha256Of = { File inputFile ->
     digest.digest().encodeHex().toString().toLowerCase(Locale.ROOT)
 }
 
-ext.mavenizerToolsDirectory = layout.projectDirectory.dir('ci-fixtures/tools')
-ext.mavenizerCompatibilityJar = mavenizerToolsDirectory.file(
-        'minecraft-mavenizer-0.5.21-orespawn-compat.jar')
-ext.mavenizerRuleManifest = mavenizerToolsDirectory.file(
-        'minecraft-source-compatibility.json')
-ext.mavenizerSourcePatch = mavenizerToolsDirectory.file(
-        'minecraft-mavenizer-0.5.21-orespawn-compat.patch')
-ext.mavenizerLicense = mavenizerToolsDirectory.file('LICENSE-MAVENIZER.txt')
-ext.mavenizerReadme = mavenizerToolsDirectory.file('README.md')
-ext.mavenizerFixtureChecksums = [
-        (mavenizerCompatibilityJar.asFile):
-                '9DA1F44821D89B16B3E181CA89057F44CD3FC3F3383EA5A16442872E67E30F35',
-        (mavenizerRuleManifest.asFile):
-                'C765A5F65FB9CD176F3CE08CB0CFCA814D06E649940E2BF169CD8943AFC30B26',
-        (mavenizerSourcePatch.asFile):
-                'BBD82C6BD96206DEA2FE2673F4D7E76FBA92884032455BBFD5CCD59045C5E271',
-        (mavenizerLicense.asFile):
-                '20C17D8B8C48A600800DFD14F95D5CB9FF47066A9641DDEAB48DC54AEC96E331',
-        (mavenizerReadme.asFile):
-                'A611E2BF14E29761B99BF7D3F0FD44AF151DD09A69968C0CFAEC384BD0E7A666'
-]
-
-[mavenizerCompatibilityJar.asFile, mavenizerRuleManifest.asFile].each { fixture ->
-    if (!fixture.isFile()) throw new GradleException("Missing Mavenizer compatibility fixture: ${fixture}")
-    String actual = sha256Of(fixture).toUpperCase(Locale.ROOT)
-    String expected = mavenizerFixtureChecksums[fixture]
-    if (actual != expected) {
-        throw new GradleException("Mavenizer compatibility fixture checksum mismatch for ${fixture.name}: expected ${expected}, found ${actual}")
-    }
-}
-
 fgtools.configure('mavenizer') {
-    classpath.from(mavenizerCompatibilityJar)
-    mainClass.set('net.minecraftforge.mcmaven.cli.Main')
     javaLauncher.set(javaToolchains.launcherFor {
         languageVersion = JavaLanguageVersion.of(25)
         vendor = JvmVendorSpec.ADOPTIUM
@@ -166,10 +133,12 @@ tasks.register('verifyBuildEnvironment') {
         }
         def metadata = java25Compiler.get().metadata
         String actual = metadata.javaRuntimeVersion.toString().replaceFirst(/-LTS$/, '')
-        if (actual != project.java_toolchain_version.toString()
-                || !metadata.vendor.toString().toLowerCase(Locale.ROOT).contains('temurin')) {
-            throw new GradleException("Java compiler toolchain must be ${project.java_toolchain_version}; found ${metadata.vendor} ${metadata.javaRuntimeVersion}")
-        }
+        if (metadata.languageVersion.asInt() != 25 || !metadata.vendor.toString().toLowerCase(Locale.ROOT).contains('temurin'))
+            throw new GradleException("The compiler must be Temurin Java 25; found ${metadata.vendor} ${actual}")
+        boolean ci = providers.environmentVariable('CI').map { it.equalsIgnoreCase('true') || it == '1' }.getOrElse(false)
+        if (ci && actual != project.java_toolchain_version.toString())
+            throw new GradleException("CI requires the pinned compiler ${project.java_toolchain_version}; found ${actual}")
+        logger.lifecycle("Java compiler: ${metadata.vendor} ${actual}")
     }
 }
 tasks.withType(JavaCompile).configureEach { dependsOn tasks.named('verifyBuildEnvironment') }
@@ -256,7 +225,7 @@ minecraft {
 ext.developmentModOutput = layout.buildDirectory.dir('forge-run-mod-classes/main')
 ext.prepareDevelopmentMod = tasks.register('prepareDevelopmentMod', Sync) {
     group = 'ide'
-    description = 'Merges production classes and resources for Forge 66 development discovery.'
+    description = 'Merges production classes and resources for Forge 67 development discovery.'
     dependsOn tasks.named('classes')
     from sourceSets.main.output.classesDirs
     from sourceSets.main.output.resourcesDir
@@ -281,7 +250,7 @@ tasks.named('gameTestClasses') { dependsOn mergeGameTestClasses }
 ext.gameTestModOutput = layout.buildDirectory.dir('forge-run-mod-classes/gameTest')
 ext.prepareGameTestMod = tasks.register('prepareGameTestMod', Sync) {
     group = 'verification'
-    description = 'Merges production and GameTest output for Forge 66 discovery.'
+    description = 'Merges production and GameTest output for Forge 67 discovery.'
     dependsOn tasks.named('gameTestClasses')
     from sourceSets.main.output
     from sourceSets.gameTest.output
@@ -339,13 +308,13 @@ configurations {
 
 ext.developmentRuntimeDefinitions = [
         [file: "BiomesOPlenty-forge-${project.minecraft_version}-${project.biomesoplenty_version}.jar",
-         url: 'https://edge.forgecdn.net/files/8973/617/BiomesOPlenty-forge-26.3-26.3.0.0.7.jar',
+         url: 'https://cdn.modrinth.com/data/HXF82T3G/versions/dMiHitX2/BiomesOPlenty-forge-26.4-26.3.0.0.31.jar',
          sha256: project.biomesoplenty_sha256.toString()],
         [file: "GlitchCore-forge-${project.minecraft_version}-${project.glitchcore_version}.jar",
-         url: 'https://edge.forgecdn.net/files/9125/344/GlitchCore-forge-26.3-26.3.0.0.5.jar',
+         url: 'https://cdn.modrinth.com/data/s3dmwKy5/versions/tG1xlzbg/GlitchCore-forge-26.4-26.3.0.0.6.jar',
          sha256: project.glitchcore_sha256.toString()],
         [file: "TerraBlender-forge-${project.minecraft_version}-${project.terrablender_version}.jar",
-         url: 'https://edge.forgecdn.net/files/9033/893/TerraBlender-forge-26.3-26.3.0.0.9.jar',
+         url: 'https://cdn.modrinth.com/data/kkmrDlKT/versions/JTtNDW1C/TerraBlender-forge-26.4-26.3.0.0.10.jar',
          sha256: project.terrablender_sha256.toString()]
 ]
 File developmentRuntimeCacheDirectory = layout.projectDirectory.dir(

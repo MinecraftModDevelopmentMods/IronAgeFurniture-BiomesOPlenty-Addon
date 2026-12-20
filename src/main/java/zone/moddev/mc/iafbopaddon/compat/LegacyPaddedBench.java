@@ -2,7 +2,7 @@ package zone.moddev.mc.iafbopaddon.compat;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import zone.moddev.mc.ironagefurniture.api.blocks.furniture.Bench;
@@ -10,7 +10,7 @@ import zone.moddev.mc.ironagefurniture.api.blocks.furniture.Bench;
 /** Itemless compatibility block for an old padded bench registry ID. */
 final class LegacyPaddedBench extends Bench implements EntityBlock {
     LegacyPaddedBench(String name) {
-        super(1, 10, SoundType.WOOD, name);
+        super(1, 10, BlockSoundSets.WOOD, name);
     }
 
     @Override

@@ -20,7 +20,7 @@ class DependencyCompatibilityTest {
     @Test
     void acceptsStableBopAndNewerBuildsForTheSameMinecraftVersion() throws Exception {
         VersionRange range = bopRange();
-        for (String version : List.of("26.3.0.0.7", "26.3.0.0.15", "26.3.0.0.99")) {
+        for (String version : List.of("26.3.0.0.31", "26.3.0.0.32", "26.3.0.0.99")) {
             assertTrue(range.containsVersion(new DefaultArtifactVersion(version)), version);
         }
     }
@@ -28,7 +28,7 @@ class DependencyCompatibilityTest {
     @Test
     void rejectsEarlierBuildsAndTheNextMinecraftVersion() throws Exception {
         VersionRange range = bopRange();
-        for (String version : List.of("26.3.0.0.2", "26.3.0.0.6", "26.4.0.0.1")) {
+        for (String version : List.of("26.3.0.0.7", "26.3.0.0.30", "26.4.0.0.1")) {
             assertFalse(range.containsVersion(new DefaultArtifactVersion(version)), version);
         }
     }
@@ -36,18 +36,18 @@ class DependencyCompatibilityTest {
     @Test
     void retainsTheTestedCoreAndSupportingLibraries() throws IOException {
         Properties properties = properties();
-        assertEquals("[0.4.1.2603001,0.5)", properties.getProperty("ironagefurniture_version_range"));
-        assertEquals("[26.3.0.0.5,26.4)", properties.getProperty("glitchcore_version_range"));
-        assertEquals("[26.3.0.0.9,26.4)", properties.getProperty("terrablender_version_range"));
+        assertEquals("[0.4.0.2604001,0.5)", properties.getProperty("ironagefurniture_version_range"));
+        assertEquals("[26.3.0.0.6,26.4)", properties.getProperty("glitchcore_version_range"));
+        assertEquals("[26.3.0.0.10,26.4)", properties.getProperty("terrablender_version_range"));
     }
 
     @Test
     void acceptsCorePatchReleasesWithoutAdmittingOlderOrNextFeatureReleases() throws Exception {
         VersionRange range = VersionRange.createFromVersionSpec(properties().getProperty("ironagefurniture_version_range"));
-        for (String version : List.of("0.4.1.2603001", "0.4.2.2603001")) {
+        for (String version : List.of("0.4.0.2604001", "0.4.1.2604001")) {
             assertTrue(range.containsVersion(new DefaultArtifactVersion(version)), version);
         }
-        for (String version : List.of("0.4.0.2603001", "0.5.0.2603001")) {
+        for (String version : List.of("0.3.9.2604001", "0.5.0.2604001")) {
             assertFalse(range.containsVersion(new DefaultArtifactVersion(version)), version);
         }
     }

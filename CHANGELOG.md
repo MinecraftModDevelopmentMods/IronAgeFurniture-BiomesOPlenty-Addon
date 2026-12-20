@@ -1,3 +1,10 @@
+# Iron Age Furniture Biomes O' Plenty Add-on 0.4.0.2604001
+
+- Port the complete Phase 4 Forge 26.3 add-on to Minecraft 26.4 and Forge 67.
+- Keep all fourteen BOP wood families, existing furniture identities and world-upgrade mappings.
+- Support the matching 26.4 core and BOP stack, with compatible core patch updates.
+- Update the Eclipse setup, including local Java 25 patch support.
+
 # Changelog
 
 ## 0.4.2.2603001

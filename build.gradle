@@ -3,7 +3,7 @@ plugins {
     id 'eclipse'
     id 'idea'
     id 'maven-publish'
-    id 'net.minecraftforge.gradle' version '7.0.34'
+    id 'net.minecraftforge.gradle' version '7.0.42'
 }
 
 // Start with the Forge toolchain and exact parent-mod dependency.
@@ -20,7 +20,6 @@ apply from: 'gradle/phase-four-catalog.gradle'
 apply from: 'gradle/furniture-catalog.gradle'
 apply from: 'gradle/locales.gradle'
 tasks.named('check') {
-    dependsOn tasks.named('verifyMavenizerCompatibilityFixture')
     dependsOn tasks.named('verifyPinnedCoreArtifact')
     dependsOn verifyDevelopmentRuntimeMods
     dependsOn tasks.named('verifyMavenCoordinates')
