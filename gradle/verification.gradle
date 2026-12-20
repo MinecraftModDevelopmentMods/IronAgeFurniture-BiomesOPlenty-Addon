@@ -12,45 +12,6 @@ import org.gradle.api.publish.maven.tasks.PublishToMavenRepository
 import org.gradle.jvm.toolchain.JvmVendorSpec
 
 // Check catalogs, resources, migrations and the packaged add-on.
-tasks.register('verifyMavenizerCompatibilityFixture') {
-    group = 'verification'
-    description = 'Verifies the sealed Forge 66 Mavenizer compatibility tool.'
-    inputs.files mavenizerFixtureChecksums.keySet()
-    doLast {
-        mavenizerFixtureChecksums.each { fixture, expected ->
-            if (!fixture.isFile() || sha256Of(fixture) != expected.toLowerCase(Locale.ROOT)) {
-                throw new GradleException("Mavenizer fixture is missing or changed: ${fixture}")
-            }
-        }
-        def parsed = new JsonSlurper().parse(mavenizerRuleManifest.asFile)
-        if (parsed.schema != 1 || parsed.targets.keySet() !=
-                ['net.minecraftforge:forge:26.3-66.0.2'] as Set) {
-            throw new GradleException('Mavenizer target-rule manifest has unexpected targets or schema')
-        }
-        def rules = parsed.targets['net.minecraftforge:forge:26.3-66.0.2']
-        if (rules.expectedApplications != 0 || !rules.rules.isEmpty()) {
-            throw new GradleException('Forge 66 Mavenizer target must be an explicit zero-rule qualification')
-        }
-        new ZipFile(mavenizerCompatibilityJar.asFile).withCloseable { ZipFile zip ->
-            def embeddedEntry = zip.getEntry('META-INF/orespawn/minecraft-source-compatibility.json')
-            if (embeddedEntry == null) {
-                throw new GradleException('Mavenizer fixture is missing its embedded target-rule manifest')
-            }
-            byte[] embedded = zip.getInputStream(embeddedEntry).withCloseable { it.readAllBytes() }
-            if (!Arrays.equals(embedded, mavenizerRuleManifest.asFile.bytes)) {
-                throw new GradleException('Embedded and externally audited Mavenizer manifests differ')
-            }
-            def patcherEntry = zip.getEntry(
-                    'net/minecraftforge/mcmaven/impl/util/SourceCompatibilityPatcher.class')
-            byte[] classHeader = zip.getInputStream(patcherEntry).withCloseable { it.readNBytes(8) }
-            int classMajor = ((classHeader[6] & 0xff) << 8) | (classHeader[7] & 0xff)
-            if (classMajor != 69) {
-                throw new GradleException("Mavenizer compatibility tool must use Java 25 bytecode, found ${classMajor}")
-            }
-        }
-    }
-}
-
 tasks.register('verifyFurnitureInventory') {
     group = 'verification'
     doLast {
@@ -166,7 +127,7 @@ tasks.register('verifyIntegrationTextures') {
     group = 'verification'
     doLast {
         File bopJar = providers.gradleProperty('biomesOPlentyJar').map { file(it) }
-                .orElse(file("../dependency-inspection/BiomesOPlenty-forge-26.3-${project.biomesoplenty_version}.jar")).get()
+                .orElse(file("../dependency-inspection/BiomesOPlenty-forge-${project.minecraft_version}-${project.biomesoplenty_version}.jar")).get()
         if (!bopJar.isFile()) {
             logger.lifecycle("Skipping external BOP jar path audit; provide -PbiomesOPlentyJar=<published jar>. Static resource references remain checked.")
             return
@@ -197,14 +158,13 @@ tasks.register('verifyPublishedDependencyManifest') {
     group = 'verification'
     doLast {
         Map manifest = new JsonSlurper().parse(file('gradle/verification-dependencies.json')) as Map
-        if (manifest.minecraft != '26.3' || manifest.loader != 'forge') {
+        if (manifest.minecraft != '26.4' || manifest.loader != 'forge') {
             throw new GradleException('Verification dependency manifest targets the wrong platform')
         }
         Map<String, String> expected = [
-                'BiomesOPlenty-forge-26.3-26.3.0.0.7.jar': project.biomesoplenty_minimum_sha256.toString(),
-                'BiomesOPlenty-forge-26.3-26.3.0.0.15.jar': project.biomesoplenty_current_sha256.toString(),
-                'GlitchCore-forge-26.3-26.3.0.0.5.jar': project.glitchcore_sha256.toString(),
-                'TerraBlender-forge-26.3-26.3.0.0.9.jar': project.terrablender_sha256.toString()
+                'BiomesOPlenty-forge-26.4-26.3.0.0.31.jar': project.biomesoplenty_minimum_sha256.toString(),
+                'GlitchCore-forge-26.4-26.3.0.0.6.jar': project.glitchcore_sha256.toString(),
+                'TerraBlender-forge-26.4-26.3.0.0.10.jar': project.terrablender_sha256.toString()
         ]
         Map<String, String> actual = (manifest.mods as List).collectEntries {
             [(it.file.toString()): it.sha256.toString().toLowerCase(Locale.ROOT)]
@@ -303,13 +263,13 @@ tasks.register('verifyExpandedMetadata') {
         [
                 'modId="iafbopaddon"',
                 'modId="forge"',
-                'versionRange="[66.0.2,67)"',
+                'versionRange="[67.0.8,68)"',
                 'modId="ironagefurniture"',
-                'versionRange="[0.4.1.2603001,0.5)"',
+                'versionRange="[0.4.0.2604001,0.5)"',
                 'modId="biomesoplenty"',
-                'versionRange="[26.3.0.0.7,26.4)"',
-                'modId="glitchcore"', 'versionRange="[26.3.0.0.5,26.4)"',
-                'modId="terrablender"', 'versionRange="[26.3.0.0.9,26.4)"'
+                'versionRange="[26.3.0.0.31,26.4)"',
+                'modId="glitchcore"', 'versionRange="[26.3.0.0.6,26.4)"',
+                'modId="terrablender"', 'versionRange="[26.3.0.0.10,26.4)"'
         ].each { if (!metadata.contains(it)) throw new GradleException("Expanded metadata is missing ${it}") }
         if (metadata.contains('${')) throw new GradleException('Expanded metadata contains unresolved tokens')
     }
@@ -363,7 +323,7 @@ tasks.register('verifyReleaseTagWorkflow') {
     group = 'verification'
     doLast {
         String workflow = file('.github/workflows/publish-release.yml').getText('UTF-8')
-        ['master-26.3', 'master-26.3-neo', '2603001', '2603002',
+        ['master-26.4', '2604001', 'master-26.3', 'master-26.3-neo', '2603001', '2603002',
          'curseforge_project_id', '1705705', 'confirm_live_publication',
          'iron-age-furniture,biomes-o-plenty'].each { required ->
             if (!workflow.contains(required)) {
@@ -379,6 +339,7 @@ tasks.register('verifyReleaseRoutes') {
         def route = { String releaseVersion ->
             String suffix = releaseVersion.tokenize('.').last()
             switch (suffix) {
+                case '2604001': return 'master-26.4'
                 case '2603001': return 'master-26.3'
                 case '2603002': return 'master-26.3-neo'
                 default: throw new GradleException("Unsupported add-on release target ${suffix}")
@@ -401,7 +362,6 @@ tasks.register('verifyReleaseRoutes') {
 
 tasks.register('verifyReleaseConfiguration') {
     group = 'verification'
-    dependsOn tasks.named('verifyMavenizerCompatibilityFixture')
     doLast {
         if (project.curseforge_project_id.toString() != '1705705') {
             throw new GradleException('Unexpected CurseForge project ID')
@@ -473,13 +433,13 @@ tasks.register('verifyReleaseArtifacts') {
                 }
             }
             Map pack = new JsonSlurper().parse(zip.getInputStream(zip.getEntry('pack.mcmeta'))) as Map
-            if (pack.pack?.max_format != 121 || pack.pack?.min_format != [121, 0]) {
-                throw new GradleException("Unexpected Minecraft 26.3 pack format ${pack.pack}")
+            if (pack.pack?.max_format != 129 || pack.pack?.min_format != [104, 0]) {
+                throw new GradleException("Unexpected Minecraft 26.4 pack format ${pack.pack}")
             }
             String modsToml = zip.getInputStream(zip.getEntry('META-INF/mods.toml')).getText('UTF-8')
-            ['loaderVersion="[66,)"', 'versionRange="[0.4.1.2603001,0.5)"',
-             'versionRange="[26.3.0.0.7,26.4)"', 'versionRange="[26.3.0.0.5,26.4)"',
-             'versionRange="[26.3.0.0.9,26.4)"'].each { required ->
+            ['loaderVersion="[67,)"', 'versionRange="[0.4.0.2604001,0.5)"',
+             'versionRange="[26.3.0.0.31,26.4)"', 'versionRange="[26.3.0.0.6,26.4)"',
+             'versionRange="[26.3.0.0.10,26.4)"'].each { required ->
                 if (!modsToml.contains(required)) {
                     throw new GradleException("Forge metadata is missing ${required}")
                 }

@@ -1,6 +1,6 @@
 # Iron Age Furniture: Biomes O' Plenty Add-on
 
-Bring the woods of Biomes O' Plenty into Iron Age Furniture. This add-on lets you craft the familiar Iron Age Furniture range in every supported Biomes O' Plenty 26.3 wood type.
+Bring the woods of Biomes O' Plenty into Iron Age Furniture. This add-on lets you craft the familiar Iron Age Furniture range in every supported Biomes O' Plenty 26.4 wood type.
 
 ## What this add-on includes
 
@@ -26,20 +26,20 @@ Chair upgrades are shapeless. Beds can still be recoloured with carpet, but thos
 
 ## Requirements
 
-These requirements apply to add-on `0.4.2.2603001`. This update also supports the core's tallow recipe fix.
+These requirements apply to version `0.4.0.2604001` for Forge 26.4. It includes the complete Phase 4 furniture range and fixes from the Forge 26.3 add-on.
 
 Install all of the following mods:
 
-- Minecraft 26.3
-- Forge `66.0.2` or newer in the 66 series
-- Iron Age Furniture `0.4.1.2603001` or a later `0.4.x` patch for Minecraft 26.3
-- Biomes O' Plenty `26.3.0.0.7` or a newer build for Minecraft 26.3
-- GlitchCore `26.3.0.0.5` or newer for 26.3
-- TerraBlender `26.3.0.0.9` or newer for 26.3
+- Minecraft 26.4
+- Forge `67.0.8` or newer in the 67 series
+- Iron Age Furniture `0.4.0.2604001` or a later `0.4.x` patch for Minecraft 26.4
+- Biomes O' Plenty `26.3.0.0.31` or a newer build for Minecraft 26.4
+- GlitchCore `26.3.0.0.6` or newer for 26.4
+- TerraBlender `26.3.0.0.10` or newer for 26.4
 
-Java 25 is required. This Forge edition has been tested on Forge `66.0.2` and `66.0.13` with both BOP versions listed below. Install the Forge edition of every mod; NeoForge files are not interchangeable.
+Java 25 is required. Local builds accept Temurin Java 25 patch updates; release CI pins `25.0.3+9`. Install the Forge edition of every mod; NeoForge files are not interchangeable.
 
-The stable BOP `26.3.0.0.7` release is supported; you do not need to opt into a BOP beta. Newer builds such as `26.3.0.0.15` remain supported. GlitchCore and TerraBlender still need to meet the requirements above.
+The dependencies keep their upstream 26.3-based version numbers, but their published files target Minecraft 26.4. Use the 26.4 files, not a similarly numbered 26.3 jar.
 
 This is an add-on, not a replacement for either parent mod. Minecraft will show a clear dependency error if Iron Age Furniture or Biomes O' Plenty is missing or incompatible.
 
@@ -47,7 +47,7 @@ This is an add-on, not a replacement for either parent mod. Minecraft will show 
 
 The add-on can recognise Biomes O' Plenty furniture saved by older Iron Age Furniture versions, including the red-only padded benches from the current 1.10 and 1.12 releases and the newer sixteen-colour format.
 
-Always back up a world before upgrading it. Very old Minecraft worlds may need to pass through intermediate Minecraft versions before 26.3 can open them. Once Minecraft has successfully loaded the world, the add-on converts the furniture it recognises and preserves bench colour wherever that information is available.
+Always back up a world before upgrading it. Very old Minecraft worlds may need to pass through intermediate Minecraft versions before 26.4 can open them. Once Minecraft has successfully loaded the world, the add-on converts the furniture it recognises and preserves bench colour wherever that information is available.
 
 Some Biomes O' Plenty woods no longer exist. Their furniture is changed to the closest practical visual alternative instead of disappearing. The full list and recommended upgrade steps are in the [legacy migration guide](docs/LEGACY_MIGRATION.md).
 

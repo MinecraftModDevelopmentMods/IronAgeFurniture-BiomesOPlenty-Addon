@@ -3,10 +3,10 @@ name: Forge CodeQL
 on:
   push:
     branches:
-      - master-26.3
+      - master-26.4
   pull_request:
     branches:
-      - master-26.3
+      - master-26.4
 
 permissions:
   actions: read

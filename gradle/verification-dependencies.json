@@ -1,10 +1,38 @@
 {
-  "minecraft": "26.3",
+  "minecraft": "26.4",
   "loader": "forge",
   "mods": [
-    {"modId":"biomesoplenty","role":"minimum-integration","version":"26.3.0.0.7","file":"BiomesOPlenty-forge-26.3-26.3.0.0.7.jar","sha256":"21fd459cf3a0a9a2af392729fe1ae6941eea988fadc0ebc265621e0fa16f8e76","source":"https://www.curseforge.com/minecraft/mc-mods/biomes-o-plenty/files/8973617"},
-    {"modId":"biomesoplenty","role":"current-integration","version":"26.3.0.0.15","file":"BiomesOPlenty-forge-26.3-26.3.0.0.15.jar","sha256":"519246c8240cf9e1d97c77fe636bcbb0e3f152550c2a6cfe0d8f26a5b072d0a1","source":"https://www.curseforge.com/minecraft/mc-mods/biomes-o-plenty/files/9168502"},
-    {"modId":"glitchcore","role":"dependency","version":"26.3.0.0.5","file":"GlitchCore-forge-26.3-26.3.0.0.5.jar","sha256":"a62915b9d333039d0cc0c520cf999f71cfd5e5aa8bf7406a60f959cc167bdd2a","source":"https://www.curseforge.com/minecraft/mc-mods/glitchcore/files/9125344"},
-    {"modId":"terrablender","role":"positive-test-dependency","version":"26.3.0.0.9","file":"TerraBlender-forge-26.3-26.3.0.0.9.jar","sha256":"bfe24b485d0657ac9a398b784242449d7f209cb7a3a8793781d673c73537dab6","source":"https://www.curseforge.com/minecraft/mc-mods/terrablender/files/9033893"}
+    {
+      "modId": "biomesoplenty",
+      "role": "minimum-integration",
+      "version": "26.3.0.0.31",
+      "file": "BiomesOPlenty-forge-26.4-26.3.0.0.31.jar",
+      "sha256": "cfe607b8f559d3b078920be601c36a716e139717f60d0a63934e59c395d0dd1e",
+      "source": "https://modrinth.com/mod/biomes-o-plenty/version/dMiHitX2"
+    },
+    {
+      "modId": "biomesoplenty",
+      "role": "current-integration",
+      "version": "26.3.0.0.31",
+      "file": "BiomesOPlenty-forge-26.4-26.3.0.0.31.jar",
+      "sha256": "cfe607b8f559d3b078920be601c36a716e139717f60d0a63934e59c395d0dd1e",
+      "source": "https://modrinth.com/mod/biomes-o-plenty/version/dMiHitX2"
+    },
+    {
+      "modId": "glitchcore",
+      "role": "dependency",
+      "version": "26.3.0.0.6",
+      "file": "GlitchCore-forge-26.4-26.3.0.0.6.jar",
+      "sha256": "7a73e4a18d8cee7c100e0fc0ea51658cbfb35dbe58add0c0d5365daa5e7692c2",
+      "source": "https://modrinth.com/mod/glitchcore/version/tG1xlzbg"
+    },
+    {
+      "modId": "terrablender",
+      "role": "positive-test-dependency",
+      "version": "26.3.0.0.10",
+      "file": "TerraBlender-forge-26.4-26.3.0.0.10.jar",
+      "sha256": "67879edac93cb1f2d5efc27842a054bdd5cb9a365ea21a5a343babcce56d6554",
+      "source": "https://modrinth.com/mod/terrablender/version/JTtNDW1C"
+    }
   ]
 }
